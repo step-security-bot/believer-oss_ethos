@@ -1,4 +1,4 @@
-FROM rust:1.88-bookworm AS builder
+FROM rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0 AS builder
 WORKDIR /app
 COPY . .
 RUN apt-get update && apt-get install -y \
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
     librsvg2-dev
 RUN cargo build --release --bin friendshipper-server
 
-FROM debian:bookworm AS runner
+FROM debian:bookworm@sha256:7dc1e2b39b0147079a16347915e9583cb2f239d4896fe2beac396b979e5c06a9 AS runner
 WORKDIR /app
 RUN apt-get update && apt-get install -y \
     ca-certificates \
